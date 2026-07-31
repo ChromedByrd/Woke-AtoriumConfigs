@@ -19,7 +19,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y netcat-openbsd
           echo "Testing TCP connectivity to ${{ secrets.GPORTAL_FTP_HOST }}:34831"
-          nc -vz -w 10 ${{ secrets.GPORTAL_FTP_HOST }} 34831
+          nc -vz -w 10 ${{ secrets.GPORTAL_FTP_HOST }} 33731
 
       - name: FTP Deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
@@ -27,7 +27,7 @@ jobs:
           server: ${{ secrets.GPORTAL_FTP_HOST }}
           username: ${{ secrets.GPORTAL_FTP_USER }}
           password: ${{ secrets.GPORTAL_FTP_PASS }}
-          port: 34831
+          port: 33731
           protocol: ftp
           local-dir: ./to-upload/
           server-dir: /Server/
